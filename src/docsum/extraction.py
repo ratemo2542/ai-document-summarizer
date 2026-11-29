@@ -1,6 +1,7 @@
 """Bounded, local document text extraction."""
 
 from pathlib import Path
+from zipfile import ZipFile
 
 from docx import Document
 from pypdf import PdfReader
@@ -40,7 +41,13 @@ def extract_text(path: str | Path, limits: Limits = DEFAULT_LIMITS) -> str:
         elif extension == ".pdf":
             text = _extract_pdf(source, limits)
         else:
-            text = _extract_docx(source)
+            _validate_docx_archive(source, limits)
+            document = Document(source)
+            text = "\n".join(
+                paragraph.text
+                for paragraph in document.paragraphs
+                if paragraph.text.strip()
+            )
     except (DocumentLimitError, UnsupportedFileTypeError, DocumentReadError):
         raise
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -63,6 +70,26 @@ def extract_text(path: str | Path, limits: Limits = DEFAULT_LIMITS) -> str:
     return text
 
 
+def _validate_docx_archive(path: Path, limits: Limits) -> None:
+    """Reject suspiciously large DOCX archives before the XML parser reads them."""
+    with ZipFile(path) as archive:
+        entries = archive.infolist()
+        if len(entries) > limits.max_docx_entries:
+            raise DocumentLimitError("DOCX contains too many archive entries.")
+
+        total_uncompressed = sum(entry.file_size for entry in entries)
+        if total_uncompressed > limits.max_docx_uncompressed_bytes:
+            raise DocumentLimitError("DOCX expands beyond the allowed processing limit.")
+
+        for entry in entries:
+            if entry.file_size > 0 and entry.compress_size == 0:
+                raise DocumentLimitError("DOCX contains an invalid compressed entry.")
+            if entry.compress_size > 0:
+                ratio = entry.file_size / entry.compress_size
+                if ratio > limits.max_docx_compression_ratio:
+                    raise DocumentLimitError("DOCX compression ratio exceeds the safety limit.")
+
+
 def _extract_pdf(path: Path, limits: Limits) -> str:
     reader = PdfReader(str(path), strict=True)
     if reader.is_encrypted:
@@ -83,10 +110,3 @@ def _extract_pdf(path: Path, limits: Limits) -> str:
             )
         parts.append(page_text)
     return "\n".join(parts)
-
-
-def _extract_docx(path: Path) -> str:
-    document = Document(path)
-    return "\n".join(
-        paragraph.text for paragraph in document.paragraphs if paragraph.text.strip()
-    )
