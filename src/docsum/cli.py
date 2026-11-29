@@ -33,6 +33,10 @@ def main() -> int:
         return 2
 
     try:
+        if args.output and args.output.resolve() == args.file.resolve():
+            print("Error: output path must not overwrite the source document.", file=sys.stderr)
+            return 2
+
         document_text = extract_text(args.file)
         summary = summarize_text(document_text, args.sentences)
         if args.output:
