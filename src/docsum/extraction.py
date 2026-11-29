@@ -6,7 +6,7 @@ from zipfile import ZipFile
 from docx import Document
 from pypdf import PdfReader
 
-from docsum.config import DEFAULT_LIMITS, Limits, SUPPORTED_EXTENSIONS
+from docsum.config import DEFAULT_LIMITS, SUPPORTED_EXTENSIONS, Limits
 from docsum.errors import (
     DocumentLimitError,
     DocumentReadError,
