@@ -8,16 +8,16 @@ version = "0.1.0"
 description = "A secure, local-first document extraction and summarization tool."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { file = "LICENSE" }
+license = "MIT"
 authors = [{ name = "ratemo2542" }]
 dependencies = [
-  "pypdf>=4.2,<6",
+  "pypdf>=6.21.4,<7",
   "python-docx>=1.1,<2",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8,<9",
+  "pytest>=9.0.3,<10",
   "ruff>=0.5,<1",
 ]
 
