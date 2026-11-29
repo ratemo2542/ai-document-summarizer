@@ -22,20 +22,12 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
     if sentence_count < 1:
         raise ValueError("sentence_count must be at least 1")
 
-    sentences = [
-        sentence.strip()
-        for sentence in _SENTENCE_RE.split(text.strip())
-        if sentence.strip()
-    ]
+    sentences = [sentence.strip() for sentence in _SENTENCE_RE.split(text.strip()) if sentence.strip()]
     if len(sentences) <= sentence_count:
         return " ".join(sentences)
 
     tokenized = [
-        [
-            token.lower()
-            for token in _WORD_RE.findall(sentence)
-            if token.lower() not in _STOP_WORDS
-        ]
+        [token.lower() for token in _WORD_RE.findall(sentence) if token.lower() not in _STOP_WORDS]
         for sentence in sentences
     ]
     frequencies = Counter(token for tokens in tokenized for token in tokens)
@@ -43,9 +35,7 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
         return " ".join(sentences)
 
     max_frequency = max(frequencies.values())
-    normalized = {
-        word: count / max_frequency for word, count in frequencies.items()
-    }
+    normalized = {word: count / max_frequency for word, count in frequencies.items()}
 
     scores: list[float] = []
     for tokens in tokenized:
