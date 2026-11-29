@@ -1,4 +1,5 @@
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import pytest
 
@@ -32,3 +33,12 @@ def test_rejects_extracted_text_over_limit(tmp_path: Path):
     source.write_text("123456", encoding="utf-8")
     with pytest.raises(DocumentLimitError):
         extract_text(source, Limits(max_extracted_characters=5))
+
+
+def test_rejects_docx_with_too_many_entries(tmp_path: Path):
+    source = tmp_path / "many.docx"
+    with ZipFile(source, "w", compression=ZIP_DEFLATED) as archive:
+        archive.writestr("one.xml", "a")
+        archive.writestr("two.xml", "b")
+    with pytest.raises(DocumentLimitError):
+        extract_text(source, Limits(max_docx_entries=1))
