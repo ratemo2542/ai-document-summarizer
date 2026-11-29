@@ -40,7 +40,7 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
     ]
     frequencies = Counter(token for tokens in tokenized for token in tokens)
     if not frequencies:
-        return " ".join(sentences[:sentence_count])
+        return " ".join(sentences)
 
     max_frequency = max(frequencies.values())
     normalized = {
@@ -48,7 +48,7 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
     }
 
     scores: list[float] = []
-    for sentence, tokens in zip(sentences, tokenized, strict=True):
+    for tokens in tokenized:
         if not tokens:
             scores.append(0.0)
             continue
