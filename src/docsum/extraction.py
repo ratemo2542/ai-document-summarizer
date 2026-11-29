@@ -44,9 +44,7 @@ def extract_text(path: str | Path, limits: Limits = DEFAULT_LIMITS) -> str:
             _validate_docx_archive(source, limits)
             document = Document(source)
             text = "\n".join(
-                paragraph.text
-                for paragraph in document.paragraphs
-                if paragraph.text.strip()
+                paragraph.text for paragraph in document.paragraphs if paragraph.text.strip()
             )
     except (DocumentLimitError, UnsupportedFileTypeError, DocumentReadError):
         raise
@@ -95,9 +93,7 @@ def _extract_pdf(path: Path, limits: Limits) -> str:
     if reader.is_encrypted:
         raise DocumentReadError("Encrypted PDFs are not supported.")
     if len(reader.pages) > limits.max_pdf_pages:
-        raise DocumentLimitError(
-            f"PDF exceeds the {limits.max_pdf_pages} page limit."
-        )
+        raise DocumentLimitError(f"PDF exceeds the {limits.max_pdf_pages} page limit.")
 
     parts: list[str] = []
     total = 0
