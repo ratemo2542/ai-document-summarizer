@@ -48,7 +48,8 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
         score = sum(normalized[token] for token in tokens) / length_penalty
         scores.append(score)
 
-    selected = sorted(
-        sorted(range(len(sentences)), key=lambda index: scores[index], reverse=True)[:sentence_count]
-    )
+    ranked_indices = sorted(
+        range(len(sentences)), key=lambda index: scores[index], reverse=True
+    )[:sentence_count]
+    selected = sorted(ranked_indices)
     return " ".join(sentences[index] for index in selected)
