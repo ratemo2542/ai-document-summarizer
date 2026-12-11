@@ -5,7 +5,7 @@ import re
 from collections import Counter
 
 _WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'-]*")
-_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\\s+")
 
 _STOP_WORDS = frozenset(
     """
@@ -23,9 +23,7 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
         raise ValueError("sentence_count must be at least 1")
 
     sentences = [
-        sentence.strip()
-        for sentence in _SENTENCE_RE.split(text.strip())
-        if sentence.strip()
+        sentence.strip() for sentence in _SENTENCE_RE.split(text.strip()) if sentence.strip()
     ]
     if len(sentences) <= sentence_count:
         return " ".join(sentences)
@@ -51,8 +49,6 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
         scores.append(score)
 
     selected = sorted(
-        sorted(range(len(sentences)), key=lambda index: scores[index], reverse=True)[
-            :sentence_count
-        ]
+        sorted(range(len(sentences)), key=lambda index: scores[index], reverse=True)[:sentence_count]
     )
     return " ".join(sentences[index] for index in selected)
