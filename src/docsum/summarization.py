@@ -5,7 +5,7 @@ import re
 from collections import Counter
 
 _WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'-]*")
-_SENTENCE_RE = re.compile(r"(?<=[.!?])\\s+")
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 _STOP_WORDS = frozenset(
     """
