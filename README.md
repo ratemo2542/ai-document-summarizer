@@ -74,9 +74,9 @@ ruff format --check .
 ## Roadmap
 
 - [x] Define a local-first architecture and supported formats.
-- [ ] Implement bounded PDF, DOCX, and TXT extraction.
-- [ ] Implement deterministic extractive summarization.
-- [ ] Add CLI and automated tests.
+- [x] Implement bounded PDF, DOCX, and TXT extraction.
+- [x] Implement deterministic extractive summarization.
+- [x] Add CLI and automated tests.
 - [ ] Add an optional LLM provider with explicit user configuration.
 - [ ] Add a web interface and document Q&A after the core passes security review.
 
