@@ -5,8 +5,7 @@ from docsum.summarization import summarize_text
 
 def test_returns_original_sentences_in_document_order():
     text = (
-        "Cats are mammals. Dogs are mammals. "
-        "Mammals feed their young with milk. The sky is blue."
+        "Cats are mammals. Dogs are mammals. Mammals feed their young with milk. The sky is blue."
     )
     summary = summarize_text(text, sentence_count=2)
     assert summary

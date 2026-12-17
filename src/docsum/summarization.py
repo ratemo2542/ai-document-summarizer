@@ -23,9 +23,7 @@ def summarize_text(text: str, sentence_count: int = 5) -> str:
         raise ValueError("sentence_count must be at least 1")
 
     sentences = [
-        sentence.strip()
-        for sentence in _SENTENCE_RE.split(text.strip())
-        if sentence.strip()
+        sentence.strip() for sentence in _SENTENCE_RE.split(text.strip()) if sentence.strip()
     ]
     if len(sentences) <= sentence_count:
         return " ".join(sentences)
